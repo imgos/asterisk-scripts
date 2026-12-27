@@ -11,6 +11,25 @@ Import all of the telephone numbers from the contacts in Google accounts into th
 
 Import all of the phone numbers from the contacts of a Google account and format them into pages that can be served to Cisco phones as a directory.  This script will output all of the pages for the directory with the exception of the static base xml file (there is an example of that in this repo, etc/www/directory.xml).  Those files get served by an http server to the phones.  You'll just need to set the URL in the phone configuration to point to the location you are serving these files from.
 
+## Installation
+
+Dependencies are managed with [uv](https://docs.astral.sh/uv/).  From the root of the repository, install the runtime dependencies and run a script:
+
+```sh
+uv sync --locked --no-dev
+uv run --locked --no-dev script/googlecontacts.py
+```
+
+## Development
+
+Install everything, including the development tools, then format the code and run the tests:
+
+```sh
+uv sync --locked
+uv run black script tests
+uv run pytest
+```
+
 ## Configuration
 
 Get your Client ID and Client Secret:
