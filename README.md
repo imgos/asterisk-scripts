@@ -22,11 +22,12 @@ uv run --locked --no-dev script/googlecontacts.py
 
 ## Development
 
-Install everything, including the development tools, and format the code:
+Install everything, including the development tools, then format the code and run the tests:
 
 ```sh
 uv sync --locked
-uv run black script
+uv run black script tests
+uv run pytest
 ```
 
 ## Configuration
